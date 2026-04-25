@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}LoanIQ — AI-Powered Loan Approval Prediction{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">
+            <span class="badge">Live AI System</span>
+        </div>
+        <h1 class="hero-title">
+            Loan Decisions<br><span class="accent">Powered</span> by<br><span class="accent2">Machine Learning</span>
+        </h1>
+        <p class="hero-subtitle">
+            Instant, data-driven loan approval predictions using four trained ML models — with real-time confidence scoring for the banking sector.
+        </p>
+        <div class="hero-actions">
+            <a href="/predict" class="btn btn-primary">Start Prediction →</a>
+            <a href="/dashboard" class="btn btn-secondary">View Dashboard</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-num">4<span>×</span></span>
+                <span class="stat-label">ML Models</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">85<span>%+</span></span>
+                <span class="stat-label">Accuracy</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">11</span>
+                <span class="stat-label">Features</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">&lt;1<span>s</span></span>
+                <span class="stat-label">Inference</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: var(--bg2); border-top: 1px solid var(--border);">
+    <div class="container">
+        <div style="margin-bottom: 48px;">
+            <span class="section-label">What We Offer</span>
+            <h2 class="section-title">Banking-Grade Intelligence</h2>
+            <p class="section-subtitle">A complete ML pipeline trained on real loan data — from raw features to instant decisions.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">🧠</span>
+                <div class="feature-title">Multi-Model Ensemble</div>
+                <p class="feature-desc">Four algorithms trained in parallel — Logistic Regression, Decision Tree, Random Forest, and XGBoost. The best F1-score winner is selected automatically.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <div class="feature-title">Real-Time Prediction</div>
+                <p class="feature-desc">Sub-second inference powered by pre-loaded model artifacts. Input 11 applicant features and get an instant Approved or Rejected verdict.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <div class="feature-title">Confidence Scoring</div>
+                <p class="feature-desc">Every prediction comes with a probability-based confidence score, giving lenders clear insight into decision certainty.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <div class="feature-title">Explainable Features</div>
+                <p class="feature-desc">Predictions are based on 11 transparent, interpretable features — from credit history to property area — with full audit traceability.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🏦</span>
+                <div class="feature-title">Banking Sector Ready</div>
+                <p class="feature-desc">Built for the banking domain using the Loan Prediction Problem Dataset — a well-established benchmark in financial ML.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <div class="feature-title">GPU-Accelerated Training</div>
+                <p class="feature-desc">XGBoost GPU acceleration via Google Colab with CUDA. Training completes in minutes, not hours, with optimized hyperparameters.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+            <div>
+                <span class="section-label">The Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle" style="margin-bottom: 40px;">From raw applicant data to a confident loan decision in three steps.</p>
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <div style="display:flex; gap: 16px; align-items: flex-start;">
+                        <div style="width:36px;height:36px;border-radius:50%;background:rgba(74,242,161,0.15);border:1px solid rgba(74,242,161,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;color:var(--accent);flex-shrink:0;">1</div>
+                        <div>
+                            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--text);margin-bottom:4px;">Enter Applicant Data</div>
+                            <div style="font-size:14px;color:var(--text2);line-height:1.6;">Fill in 11 features: income, credit history, loan amount, employment status, and more.</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap: 16px; align-items: flex-start;">
+                        <div style="width:36px;height:36px;border-radius:50%;background:rgba(0,212,255,0.15);border:1px solid rgba(0,212,255,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;color:var(--accent2);flex-shrink:0;">2</div>
+                        <div>
+                            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--text);margin-bottom:4px;">ML Model Processes</div>
+                            <div style="font-size:14px;color:var(--text2);line-height:1.6;">Data is encoded, scaled, and passed through the best-performing model selected during training.</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap: 16px; align-items: flex-start;">
+                        <div style="width:36px;height:36px;border-radius:50%;background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:13px;color:var(--accent4);flex-shrink:0;">3</div>
+                        <div>
+                            <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--text);margin-bottom:4px;">Instant Decision + Score</div>
+                            <div style="font-size:14px;color:var(--text2);line-height:1.6;">Get Approved or Rejected with a confidence percentage and probability breakdown.</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 36px;">
+                    <a href="/predict" class="btn btn-primary">Try It Now →</a>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;position:relative;">
+                    <div style="font-family:var(--font-mono);font-size:11px;color:var(--text3);margin-bottom:14px;letter-spacing:0.08em;">LIVE PREDICTION EXAMPLE</div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                        <span style="font-size:13px;color:var(--text2);">Applicant Income</span>
+                        <span style="font-family:var(--font-mono);font-size:13px;color:var(--text);">₹5,849</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                        <span style="font-size:13px;color:var(--text2);">Loan Amount</span>
+                        <span style="font-family:var(--font-mono);font-size:13px;color:var(--text);">₹128,000</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+                        <span style="font-size:13px;color:var(--text2);">Credit History</span>
+                        <span style="font-family:var(--font-mono);font-size:13px;color:var(--accent);">Good ✓</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;">
+                        <span style="font-size:13px;color:var(--text2);">Property Area</span>
+                        <span style="font-family:var(--font-mono);font-size:13px;color:var(--text);">Urban</span>
+                    </div>
+                </div>
+                <div style="background:linear-gradient(135deg,rgba(74,242,161,0.08),var(--surface));border:1px solid rgba(74,242,161,0.3);border-radius:var(--radius-lg);padding:24px;text-align:center;">
+                    <div style="font-size:40px;margin-bottom:10px;">✅</div>
+                    <div style="font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;margin-bottom:4px;">APPROVED</div>
+                    <div style="font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--text);">92.4% <span style="font-size:13px;color:var(--text2);">confidence</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

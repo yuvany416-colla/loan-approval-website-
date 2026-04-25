@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}LoanIQ — Model Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+  <div style="margin-bottom:40px;">
+    <span class="section-label">Performance Overview</span>
+    <h1 class="section-title">Model Dashboard</h1>
+    <p class="section-subtitle">Live metrics for the best-performing model selected during training.</p>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid rgba(74,242,161,0.3);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:32px;display:flex;align-items:center;gap:16px;">
+    <div style="width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex-shrink:0;"></div>
+    <div>
+      <span style="font-family:var(--font-mono);font-size:11px;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;">Active Model</span>
+      <div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--accent);margin-top:2px;">{{ model_name }}</div>
+    </div>
+    <div style="margin-left:auto;">
+      <a href="/predict" class="btn btn-primary" style="font-size:13px;padding:9px 20px;">Run Prediction →</a>
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    {% if metrics %}
+      {% if metrics.accuracy is defined %}
+      <div class="metric-card">
+        <div class="metric-label">Accuracy</div>
+        <div class="metric-value">{{ "%.1f"|format(metrics.accuracy * 100) }}%</div>
+      </div>
+      {% endif %}
+      {% if metrics.f1 is defined %}
+      <div class="metric-card">
+        <div class="metric-label">F1 Score</div>
+        <div class="metric-value" style="color:var(--accent2);">{{ "%.3f"|format(metrics.f1) }}</div>
+      </div>
+      {% endif %}
+      {% if metrics.precision is defined %}
+      <div class="metric-card">
+        <div class="metric-label">Precision</div>
+        <div class="metric-value" style="color:var(--accent3);">{{ "%.3f"|format(metrics.precision) }}</div>
+      </div>
+      {% endif %}
+      {% if metrics.recall is defined %}
+      <div class="metric-card">
+        <div class="metric-label">Recall</div>
+        <div class="metric-value" style="color:var(--accent4);">{{ "%.3f"|format(metrics.recall) }}</div>
+      </div>
+      {% endif %}
+    {% else %}
+      <div class="metric-card">
+        <div class="metric-label">Status</div>
+        <div class="metric-value" style="font-size:18px;color:var(--text2);">Model Loaded</div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:32px;">
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;">Models Trained</div>
+    <div class="models-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Selection Criterion</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr {% if model_name == 'Logistic Regression' %}class="best-row"{% endif %}>
+            <td>Logistic Regression</td>
+            <td>F1 Score</td>
+            <td>{% if model_name == 'Logistic Regression' %}<span style="color:var(--accent);font-family:var(--font-mono);font-size:12px;">SELECTED</span>{% else %}<span style="color:var(--text3);font-size:12px;">Trained</span>{% endif %}</td>
+          </tr>
+          <tr {% if model_name == 'Decision Tree' %}class="best-row"{% endif %}>
+            <td>Decision Tree</td>
+            <td>F1 Score</td>
+            <td>{% if model_name == 'Decision Tree' %}<span style="color:var(--accent);font-family:var(--font-mono);font-size:12px;">SELECTED</span>{% else %}<span style="color:var(--text3);font-size:12px;">Trained</span>{% endif %}</td>
+          </tr>
+          <tr {% if model_name == 'Random Forest' %}class="best-row"{% endif %}>
+            <td>Random Forest</td>
+            <td>F1 Score</td>
+            <td>{% if model_name == 'Random Forest' %}<span style="color:var(--accent);font-family:var(--font-mono);font-size:12px;">SELECTED</span>{% else %}<span style="color:var(--text3);font-size:12px;">Trained</span>{% endif %}</td>
+          </tr>
+          <tr {% if model_name == 'XGBoost' %}class="best-row"{% endif %}>
+            <td>XGBoost</td>
+            <td>F1 Score</td>
+            <td>{% if model_name == 'XGBoost' %}<span style="color:var(--accent);font-family:var(--font-mono);font-size:12px;">SELECTED</span>{% else %}<span style="color:var(--text3);font-size:12px;">Trained</span>{% endif %}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;">
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;">Input Features (11)</div>
+    <div class="features-list">
+      <div class="feat-chip">Gender</div>
+      <div class="feat-chip">Marital Status</div>
+      <div class="feat-chip">Dependents</div>
+      <div class="feat-chip">Education</div>
+      <div class="feat-chip">Employment Status</div>
+      <div class="feat-chip">Applicant Income</div>
+      <div class="feat-chip">Co-applicant Income</div>
+      <div class="feat-chip">Loan Amount</div>
+      <div class="feat-chip">Loan Term</div>
+      <div class="feat-chip">Credit History</div>
+      <div class="feat-chip">Property Area</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

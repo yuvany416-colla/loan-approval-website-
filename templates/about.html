@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}LoanIQ — About{% endblock %}
+
+{% block content %}
+<div class="about-layout">
+  <div style="margin-bottom:48px;">
+    <span class="section-label">About This System</span>
+    <h1 class="section-title">Loan Approval Prediction System</h1>
+    <p class="section-subtitle">An end-to-end machine learning application for the banking sector.</p>
+  </div>
+
+  <div class="about-section">
+    <h2>Project Overview</h2>
+    <p>This system uses supervised machine learning to predict whether a loan application should be approved or rejected. It is trained on the Loan Prediction Problem Dataset from Kaggle, a real-world benchmark dataset used widely in financial ML research.</p>
+    <p>The system accepts 11 features about a loan applicant, preprocesses them through saved encoders and scalers, and passes them through the best-performing trained model to produce an instant binary decision along with a confidence score.</p>
+  </div>
+
+  <div class="about-section">
+    <h2>Machine Learning Pipeline</h2>
+    <p>Four classification models were trained and evaluated in Google Colab. The model with the highest F1 Score on the test set was automatically selected as the production model. All preprocessing artifacts are serialized as .pkl files and loaded at server startup.</p>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <strong>Logistic Regression</strong>
+        <span>Linear baseline classifier</span>
+      </div>
+      <div class="tech-item">
+        <strong>Decision Tree</strong>
+        <span>Interpretable tree-based model</span>
+      </div>
+      <div class="tech-item">
+        <strong>Random Forest</strong>
+        <span>Ensemble of decision trees</span>
+      </div>
+      <div class="tech-item">
+        <strong>XGBoost</strong>
+        <span>Gradient boosted trees</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <h2>Dataset</h2>
+    <p>The training data is sourced from the Kaggle Loan Prediction Problem Dataset (altruistdelhite04). It contains real banking records with applicant demographics, financial details, and historical loan outcomes used as labels for supervised training.</p>
+    <p>Target variable: Loan_Status — Y (Approved) or N (Rejected).</p>
+  </div>
+
+  <div class="about-section">
+    <h2>Technology Stack</h2>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <strong>Flask</strong>
+        <span>Python web backend + REST API</span>
+      </div>
+      <div class="tech-item">
+        <strong>scikit-learn</strong>
+        <span>Model training and preprocessing</span>
+      </div>
+      <div class="tech-item">
+        <strong>XGBoost</strong>
+        <span>GPU-accelerated gradient boosting</span>
+      </div>
+      <div class="tech-item">
+        <strong>NumPy</strong>
+        <span>Numerical feature processing</span>
+      </div>
+      <div class="tech-item">
+        <strong>HTML / CSS / JS</strong>
+        <span>Frontend UI</span>
+      </div>
+      <div class="tech-item">
+        <strong>Google Colab</strong>
+        <span>Model training environment</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <h2>How Predictions Work</h2>
+    <p>When a user submits the form, the 11 input fields are sent as a JSON POST request to the /api/predict endpoint. The backend retrieves the saved label encoders, applies them to categorical fields, scales numerical fields using the saved scaler, and passes the final feature vector to the model.</p>
+    <p>The model returns a class prediction (Y/N) and a probability vector. The confidence score is derived from the maximum class probability. Both the decision and confidence score are returned to the frontend and displayed in real time.</p>
+  </div>
+</div>
+{% endblock %}

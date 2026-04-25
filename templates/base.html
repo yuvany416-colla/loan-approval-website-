@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LoanIQ — Intelligent Loan Decisions{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">LoanIQ</span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+            <a href="/predict" class="nav-link {% if request.path == '/predict' %}active{% endif %}">Predict</a>
+            <a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="/about" class="nav-link {% if request.path == '/about' %}active{% endif %}">About</a>
+        </div>
+        <button class="nav-cta" onclick="window.location='/predict'">Try Now →</button>
+        <button class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="/" class="mobile-link">Home</a>
+        <a href="/predict" class="mobile-link">Predict</a>
+        <a href="/dashboard" class="mobile-link">Dashboard</a>
+        <a href="/about" class="mobile-link">About</a>
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">LoanIQ</span>
+            </div>
+            <p class="footer-tagline">Powered by Machine Learning · Built for Banking</p>
+            <p class="footer-copy">© 2025 LoanIQ System · Loan Approval Prediction</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
