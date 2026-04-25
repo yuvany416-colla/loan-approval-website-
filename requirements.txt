@@ -1,6 +1,4 @@
-flask>=2.3.0
-numpy>=1.24.0
-pandas>=1.5.0
-scikit-learn>=1.3.0
-xgboost>=1.7.0
-gunicorn
+streamlit
+pandas
+scikit-learn
+joblib
